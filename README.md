@@ -1,6 +1,6 @@
 # Transcoder Video
 
-MVP acadêmico de conversão local e assíncrona de vídeos, em Java 17. A interface web envia vídeos próprios ou licenciados à API, acompanha os jobs e lista os resultados. O worker FFmpeg recebe arquivos até 20 MB e 20 segundos, aceita origem até 4K (limite padrão 2160p) e gera os perfis escolhidos entre 360p, 480p e 720p. O projeto usa armazenamento em disco e fila limitada; não requer banco de dados ou broker.
+MVP acadêmico de conversão local e assíncrona de vídeos, em Java 17. A interface web envia vídeos próprios ou licenciados à API, acompanha os jobs e lista os resultados. O worker FFmpeg recebe arquivos até 500 MB e 10 minutos, aceita origem até 4K (limite padrão 2160p) e gera os perfis escolhidos entre 360p, 480p e 720p. O projeto usa armazenamento em disco e fila limitada; não requer banco de dados ou broker.
 
 ## Executar
 
@@ -11,7 +11,7 @@ mvn clean package
 mvn exec:java
 ```
 
-API e interface web padrão: `http://localhost:8080`. Configure `PORT`, `TRANSCODER_DATA_DIR`, `FFMPEG_BIN`, `FFPROBE_BIN`, `MAX_UPLOAD_BYTES` (padrão 20 MiB), `MAX_VIDEO_SECONDS` (padrão 20 s), `MAX_QUEUE_SIZE` (padrão 10) e `MAX_INPUT_HEIGHT` (padrão 2160; máximo 4320) pelo ambiente.
+API e interface web padrão: `http://localhost:8080`. Configure `PORT`, `TRANSCODER_DATA_DIR`, `FFMPEG_BIN`, `FFPROBE_BIN`, `MAX_UPLOAD_BYTES` (padrão 500 MiB), `MAX_VIDEO_SECONDS` (padrão 600 s), `MAX_QUEUE_SIZE` (padrão 10) e `MAX_INPUT_HEIGHT` (padrão 2160; máximo 4320) pelo ambiente.
 
 ## Rotas
 

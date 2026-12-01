@@ -4,3 +4,9 @@ data/
 .idea/workspace.xml
 .idea/tasks.xml
 .idea/shelf/
+
+# Arquivos locais e de teste (não versionar)
+tools/
+demo/data-*/
+demo/sample-test.mp4
+.idea/encodings.xml
