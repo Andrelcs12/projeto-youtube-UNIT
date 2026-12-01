@@ -18,6 +18,7 @@ public class FfmpegService {
     public void convert(Job job) throws Exception {
         MediaInfo media=probe(job);createCover(job);
         if(media.height()>config.maxInputHeight()) throw new ApiException(422,"A resolução de origem excede o limite de "+config.maxInputHeight()+"p.");
+        for(String profile:job.getRequestedProfiles()) if(profileHeight(profile)>media.height()) throw new ApiException(422,"O perfil "+profile+" é maior que a resolução do vídeo de origem.");
         Path outputDir=job.getSource().getParent();
         try {
             for(String profile:job.getRequestedProfiles()) {

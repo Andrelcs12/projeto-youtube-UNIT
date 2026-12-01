@@ -29,21 +29,25 @@ public class MultipartUploadParser {
             String headers = part.substring(0, headerEnd);
             Matcher disposition = Pattern.compile("filename=\"([^\"]*)\"", Pattern.CASE_INSENSITIVE).matcher(headers);
             if (headers.toLowerCase().contains("name=\"file\"") && disposition.find()) {
-                String filename = disposition.group(1);
+                String filename = utf8(disposition.group(1));
                 String data = part.substring(headerEnd + 4);
                 if (data.endsWith("\r\n")) data = data.substring(0, data.length() - 2);
                 byte[] content = data.getBytes(StandardCharsets.ISO_8859_1);
                 if (content.length == 0) throw new ApiException(400, "Arquivo vazio.");
                 if (content.length > maxBytes) throw new ApiException(413, "Upload excede o limite de " + megabytes(maxBytes) + " MB.");
-                String origin = field(wire, boundary, "origin");
-                String permission = field(wire, boundary, "permission");
-                String profilesValue = field(wire, boundary, "profiles");
+                String origin = utf8(field(wire, boundary, "origin"));
+                String permission = utf8(field(wire, boundary, "permission"));
+                String profilesValue = utf8(field(wire, boundary, "profiles"));
                 if (origin.isBlank() || permission.isBlank()) throw new ApiException(400, "Informe a origem do vídeo e registre a permissão de uso.");
                 var profiles = profilesValue.isBlank() ? java.util.List.of("360p", "480p") : java.util.Arrays.stream(profilesValue.split(",")).map(String::trim).filter(value -> !value.isBlank()).distinct().toList();
                 return new UploadRequest(filename, origin, permission, profiles, content);
             }
         }
         throw new ApiException(400, "Campo de arquivo 'file' não encontrado.");
+    }
+    /** O corpo é lido como ISO-8859-1 para preservar bytes; os textos enviados pelo navegador são UTF-8. */
+    private static String utf8(String wireText) {
+        return new String(wireText.getBytes(StandardCharsets.ISO_8859_1), StandardCharsets.UTF_8);
     }
     private String field(String wire, String boundary, String name) {
         for (String part : wire.split(Pattern.quote("--" + boundary))) {
