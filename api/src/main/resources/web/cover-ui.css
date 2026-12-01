@@ -1,0 +1,1 @@
+.cover-thumb{width:88px;height:58px;object-fit:cover;border-radius:10px;float:left;margin:0 13px 8px 0;background:#17243d}.cover-download{background:#fff1df!important;color:#a65b27!important}.job:has(.cover-thumb){min-height:92px}.job:has(.cover-thumb) .job-top{min-height:58px}

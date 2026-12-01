@@ -1,6 +1,6 @@
 # Transcoder Video
 
-MVP acadêmico de conversão local e assíncrona de vídeos, em Java 17. A interface Swing envia vídeos próprios ou licenciados à API, acompanha os jobs e lista os resultados. O worker FFmpeg recebe arquivos até 20 MB e 20 segundos, aceita origem até 4K (limite padrão 2160p) e gera os perfis escolhidos entre 360p, 480p e 720p. O projeto usa armazenamento em disco e fila limitada; não requer banco de dados ou broker.
+MVP acadêmico de conversão local e assíncrona de vídeos, em Java 17. A interface web envia vídeos próprios ou licenciados à API, acompanha os jobs e lista os resultados. O worker FFmpeg recebe arquivos até 20 MB e 20 segundos, aceita origem até 4K (limite padrão 2160p) e gera os perfis escolhidos entre 360p, 480p e 720p. O projeto usa armazenamento em disco e fila limitada; não requer banco de dados ou broker.
 
 ## Executar
 
@@ -11,14 +11,7 @@ mvn clean package
 mvn exec:java
 ```
 
-API padrão: `http://localhost:8080`. Painel Swing opcional: `mvn exec:java -Dexec.args="--swing"`.
-Para abrir API e interface: `mvn exec:java -Dexec.args="--swing"`. Configure `PORT`, `TRANSCODER_DATA_DIR`, `FFMPEG_BIN`, `FFPROBE_BIN`, `MAX_UPLOAD_BYTES` (padrão 20 MiB), `MAX_VIDEO_SECONDS` (padrão 20 s), `MAX_QUEUE_SIZE` (padrão 10) e `MAX_INPUT_HEIGHT` (padrão 2160; máximo 4320) pelo ambiente.
-
-No PowerShell, passe o argumento da interface como um único argumento para evitar que o Maven interprete `-Dexec.args` como fases separadas:
-
-```powershell
-mvn exec:java "-Dexec.args=--swing"
-```
+API e interface web padrão: `http://localhost:8080`. Configure `PORT`, `TRANSCODER_DATA_DIR`, `FFMPEG_BIN`, `FFPROBE_BIN`, `MAX_UPLOAD_BYTES` (padrão 20 MiB), `MAX_VIDEO_SECONDS` (padrão 20 s), `MAX_QUEUE_SIZE` (padrão 10) e `MAX_INPUT_HEIGHT` (padrão 2160; máximo 4320) pelo ambiente.
 
 ## Rotas
 
@@ -38,7 +31,7 @@ Envio multipart exige `file`, `origin`, `permission` e `profiles` (por exemplo, 
 
 ## Organização por feature
 
-`api/src/main/java/com/media/transcoder/` contém as features `upload`, `jobs`, `arquivos` e `tentativas`, separadas em `controller`, `service` e `dto`. `jobs/model` e `jobs/repository` encapsulam o domínio interno e seu armazenamento em memória. `shared` fornece configuração, erros e infraestrutura HTTP. `integration/ffmpeg` integra o worker com FFmpeg/ffprobe; `desktop` contém a interface Swing.
+`api/src/main/java/com/media/transcoder/` contém as features `upload`, `jobs`, `arquivos` e `tentativas`, separadas em `controller`, `service` e `dto`. `jobs/model` e `jobs/repository` encapsulam o domínio interno e seu armazenamento em memória. `shared` fornece configuração, erros e infraestrutura HTTP. `integration/ffmpeg` integra o worker com FFmpeg/ffprobe; `shared/WebUiHandler` serve a interface web (`api/src/main/resources/web`).
 
 ## Limites do MVP
 

@@ -19,7 +19,7 @@ public class MultipartUploadParser {
         if (!matcher.find()) throw new ApiException(400, "Boundary multipart ausente.");
         String boundary = matcher.group(1) != null ? matcher.group(1) : matcher.group(2).trim();
         long declared = parseLength(exchange.getRequestHeaders().getFirst("Content-Length"));
-        if (declared > maxBytes + 64 * 1024) throw new ApiException(413, "Upload excede o limite de 20 MB.");
+        if (declared > maxBytes + 64 * 1024) throw new ApiException(413, "Upload excede o limite de " + megabytes(maxBytes) + " MB.");
         byte[] body = readBounded(exchange.getRequestBody(), maxBytes + 64 * 1024);
         String wire = new String(body, StandardCharsets.ISO_8859_1);
         String delimiter = "--" + boundary;
@@ -34,7 +34,7 @@ public class MultipartUploadParser {
                 if (data.endsWith("\r\n")) data = data.substring(0, data.length() - 2);
                 byte[] content = data.getBytes(StandardCharsets.ISO_8859_1);
                 if (content.length == 0) throw new ApiException(400, "Arquivo vazio.");
-                if (content.length > maxBytes) throw new ApiException(413, "Upload excede o limite de 20 MB.");
+                if (content.length > maxBytes) throw new ApiException(413, "Upload excede o limite de " + megabytes(maxBytes) + " MB.");
                 String origin = field(wire, boundary, "origin");
                 String permission = field(wire, boundary, "permission");
                 String profilesValue = field(wire, boundary, "profiles");
@@ -56,6 +56,7 @@ public class MultipartUploadParser {
         return "";
     }
     private long parseLength(String header) { try { return header == null ? 0 : Long.parseLong(header); } catch (NumberFormatException ignored) { return 0; } }
+    private long megabytes(long bytes) { return Math.max(1, Math.round(bytes / 1024d / 1024d)); }
     private byte[] readBounded(InputStream input, long max) throws IOException {
         try (input; ByteArrayOutputStream output = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[8192]; int read;

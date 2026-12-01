@@ -1,0 +1,4 @@
+@media (min-width:801px){
+  .hero{padding-top:18px;padding-bottom:16px}.hero h1{font-size:36px}.sub{margin-top:10px}
+  .upload-card{min-height:0;overflow:hidden}.upload-card:has(.media-info:not(.hidden)) .drop-zone{min-height:102px}.upload-card:has(.media-info:not(.hidden)) .upload-icon{width:31px;height:31px;margin-bottom:0}.upload-card:has(.media-info:not(.hidden)) .field{margin-top:8px}.upload-card:has(.media-info:not(.hidden)) .consent{margin:9px 0}.upload-card:has(.media-info:not(.hidden)) .primary{padding:10px 15px}.upload-card:has(.media-info:not(.hidden)) .message{margin-top:6px}.media-info{margin-top:7px;padding:6px}.media-info video{width:54px;height:34px}
+}

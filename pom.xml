@@ -9,6 +9,7 @@
   </dependencies>
   <build>
     <sourceDirectory>api/src/main/java</sourceDirectory>
+    <resources><resource><directory>api/src/main/resources</directory></resource></resources>
     <testSourceDirectory>api/src/test/java</testSourceDirectory>
     <plugins>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version><configuration><release>17</release></configuration></plugin>

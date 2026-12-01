@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Unit — Conversor de vídeo</title>
+  <meta name="description" content="Prepare, converta e acompanhe seus vídeos para publicação no YouTube Unit.">
+  <meta name="application-name" content="YouTube Unit"><meta name="theme-color" content="#17243d">
+  <link rel="icon" href="/favicon.ico?v=3" type="image/x-icon" sizes="32x32"><link rel="shortcut icon" href="/favicon.ico?v=3" type="image/x-icon"><link rel="apple-touch-icon" href="/logo.png">
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/identity.css"><link rel="stylesheet" href="/ui-fixes.css">
+  <link rel="stylesheet" href="/profile-states.css"><link rel="stylesheet" href="/size-ui.css"><link rel="stylesheet" href="/cover-ui.css"><link rel="stylesheet" href="/history-ui.css"><link rel="stylesheet" href="/display-name.css"><link rel="stylesheet" href="/empty-state.css"><link rel="stylesheet" href="/upload-icon.css"><link rel="stylesheet" href="/history-scroll.css">
+  <link rel="stylesheet" href="/responsive.css">
+  <link rel="stylesheet" href="/layout-fix.css">
+</head>
+<body><main class="shell">
+  <header class="topbar"><div class="brand"><img class="brand-logo" src="/logo.png" alt="YouTube Unit"><div><strong>YouTube <i>Unit</i></strong><span>Transcoder Studio · produção e conversão de vídeo</span></div></div><span class="local-pill">● Operação ativa</span></header>
+  <section class="hero"><div><p class="eyebrow">PRODUÇÃO DE VÍDEO</p><h1>Seu vídeo, pronto<br><em>para publicar.</em></h1><p class="sub">Organize seus arquivos, escolha a qualidade e acompanhe cada etapa em um só lugar.</p></div></section>
+  <section class="layout">
+    <form id="upload-form" class="card upload-card">
+      <div class="card-heading"><div><p class="eyebrow">COMEÇAR AGORA</p><h2>Adicionar um vídeo</h2></div><span class="step">01</span></div>
+      <label id="drop-zone" class="drop-zone" for="file-input"><input id="file-input" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/webm,video/x-msvideo,.m4v"><span class="upload-icon" data-icon="upload"></span><strong>Arraste o vídeo aqui</strong><span>ou clique para escolher no computador</span><small id="file-name">MP4, MOV, MKV, WEBM, AVI ou M4V</small></label>
+      <div id="media-info" class="media-info hidden"><video id="preview" muted playsinline></video><div><strong id="media-name">—</strong><span id="media-details">—</span></div></div>
+      <div class="field"><label for="origin">Nome no histórico <small>(opcional)</small></label><input id="origin" value="" placeholder="Se deixar vazio, usamos o nome do arquivo" maxlength="120"><small class="field-hint">Serve apenas para organizar seus processamentos.</small></div>
+      <div class="field"><label>Qualidades de saída</label><div id="profiles" class="profiles"><label><input type="checkbox" value="360p" checked><span>360p</span></label><label><input type="checkbox" value="480p" checked><span>480p</span></label><label><input type="checkbox" value="720p" checked><span>720p</span></label><label><input type="checkbox" value="1080p" checked><span>1080p</span></label><label><input type="checkbox" value="1440p" checked><span>1440p</span></label><label><input type="checkbox" value="4K" checked><span>4K</span></label></div><div class="profile-legend"><span class="legend-selected">✓ Selecionada</span><span class="legend-available">Disponível</span><span class="legend-disabled">Indisponível</span></div><small class="field-hint">As opções acima da resolução original ficam indisponíveis.</small></div>
+      <label class="consent"><input id="permission" type="checkbox" checked><span>Confirmo que tenho autorização para usar este vídeo.</span></label>
+      <button id="submit" class="primary" type="submit"><span>Enviar e converter</span><span>→</span></button><p id="form-message" class="message"></p>
+    </form>
+    <section class="card jobs-card"><div class="card-heading"><div><p class="eyebrow">HISTÓRICO</p><h2>O que está acontecendo</h2></div><button id="refresh" class="ghost">Atualizar ↻</button></div><div id="stats" class="stats"><span><b id="stat-done">0</b> concluídos</span><span><b id="stat-active">0</b> em andamento</span><span><b id="stat-failed">0</b> com falha</span></div><div id="jobs" class="jobs"><div class="empty"><span>◌</span><p>Nenhum vídeo por aqui ainda.</p><small>Quando você enviar o primeiro, o andamento aparece neste espaço.</small></div></div></section>
+  </section>
+  <footer><span>YouTube Unit</span><span>Fluxo de produção de vídeo</span></footer>
+</main><script src="/app.js"></script><script src="/size-ui.js"></script><script src="/cover-ui.js"></script><script src="/history-ui.js"></script><script src="/display-name.js"></script></body></html>
